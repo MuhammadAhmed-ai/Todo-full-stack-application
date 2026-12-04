@@ -15,6 +15,8 @@ app.use(express.urlencoded({extended : true}))
 import { setServers } from "node:dns/promises";
 import taskmodel from "./models/taskmodel.js"
 
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
+
 
 const uri = process.env.MONGO_URI
 mongoose.connect(uri)
