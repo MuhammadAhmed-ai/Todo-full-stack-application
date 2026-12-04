@@ -14,10 +14,6 @@ app.use(cors())
 app.use(express.urlencoded({extended : true}))
 import { setServers } from "node:dns/promises";
 import taskmodel from "./models/taskmodel.js"
-await setServers([
-  "8.8.8.8", // Google DNS
-  "1.1.1.1"  // Cloudflare DNS
-]);
 
 
 const uri = process.env.MONGO_URI
@@ -29,6 +25,9 @@ mongoose.connect(uri)
     console.log("mein connect nahi hua haun", error)
 })
 
+app.get("/", (req, res) => {
+    res.send("Backend is running!");
+});
 
 app.post("/sign-up", async (req , res)=>{
     try {
@@ -250,4 +249,4 @@ app.delete("/delete-task/:id" ,authmiddleware,  async(req,res)=>{
 
 
 
-app.listen(PORT , ()=>{console.log(`server is running on ${PORT}`)})
+app.listen(PORT , "0.0.0.0", ()=>{console.log(`server is running on ${PORT}`)})
