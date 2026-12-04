@@ -12,7 +12,8 @@ const app = express()
 app.use(express.json())
 app.use(cors())
 app.use(express.urlencoded({extended : true}))
-import { setServers } from "node:dns/promises";
+// import { setServers } from "node:dns/promises";
+import dns from "node:dns";
 import taskmodel from "./models/taskmodel.js"
 
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
@@ -252,3 +253,4 @@ app.delete("/delete-task/:id" ,authmiddleware,  async(req,res)=>{
 
 
 app.listen(PORT , "0.0.0.0", ()=>{console.log(`server is running on ${PORT}`)})
+export default app
