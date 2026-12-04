@@ -34,19 +34,14 @@ function loadUserProfile() {
         document.querySelector(".avatar");
 
 
-    // Desktop complete name
     if (userName) {
         userName.innerText = fullName;
     }
 
-
-    // Welcome message
     if (welcomeUserName) {
         welcomeUserName.innerText = fullName;
     }
 
-
-    // Desktop avatar
     if (avatar) {
         avatar.innerText =
             user.firstname.charAt(0).toUpperCase();
@@ -70,19 +65,13 @@ const closeSidebar =
     document.getElementById("closeSidebar");
 
 
-// Open sidebar
 openSidebar.addEventListener("click", function () {
-
     sidebar.classList.add("open");
-
 });
 
 
-// Close sidebar
 closeSidebar.addEventListener("click", function () {
-
     sidebar.classList.remove("open");
-
 });
 
 
@@ -108,7 +97,7 @@ async function getTasks(filter = "all") {
     try {
 
         const response = await fetch(
-         "https://todo-full-stack-application-production.up.railway.app/get-task",
+            "https://todo-full-stack-application-omega.vercel.app/get-task",
             {
                 method: "GET",
 
@@ -124,7 +113,6 @@ async function getTasks(filter = "all") {
         console.log("Tasks data ==> ", data);
 
 
-        // Invalid token
         if (response.status === 401) {
 
             localStorage.removeItem("token");
@@ -311,9 +299,7 @@ getTasks();
 function openTaskForm() {
 
     const formContainer =
-        document.getElementById(
-            "taskFormContainer"
-        );
+        document.getElementById("taskFormContainer");
 
     formContainer.style.display = "block";
 }
@@ -326,9 +312,7 @@ function openTaskForm() {
 function closeTaskForm() {
 
     const formContainer =
-        document.getElementById(
-            "taskFormContainer"
-        );
+        document.getElementById("taskFormContainer");
 
     formContainer.style.display = "none";
 }
@@ -377,7 +361,7 @@ async function createTask(event) {
     try {
 
         const response = await fetch(
-            "https://todo-full-stack-application-production.up.railway.app/create-task",
+            "https://todo-full-stack-application-omega.vercel.app/create-task",
             {
                 method: "POST",
 
@@ -451,8 +435,7 @@ function logout() {
 
     localStorage.removeItem("user");
 
-    window.location.href =
-        "login.html";
+    window.location.href = "login.html";
 }
 
 
@@ -485,9 +468,7 @@ async function editTask(taskId) {
 
 
     const newStatus =
-        prompt(
-            "Enter Status: pending or completed"
-        );
+        prompt("Enter Status: pending or completed");
 
 
     if (!newStatus) {
@@ -526,7 +507,7 @@ async function editTask(taskId) {
     try {
 
         const response = await fetch(
-            `https://todo-full-stack-application-production.up.railway.app/update-task/${taskId}`,
+            `https://todo-full-stack-application-omega.vercel.app/update-task/${taskId}`,
             {
                 method: "PUT",
 
@@ -549,8 +530,7 @@ async function editTask(taskId) {
             localStorage.removeItem("token");
             localStorage.removeItem("user");
 
-            window.location.href =
-                "login.html";
+            window.location.href = "login.html";
 
             return;
         }
@@ -606,9 +586,7 @@ async function deleteTask(taskId) {
 
 
     const confirmDelete =
-        confirm(
-            "Are you sure you want to delete this task?"
-        );
+        confirm("Are you sure you want to delete this task?");
 
 
     if (!confirmDelete) {
@@ -619,7 +597,7 @@ async function deleteTask(taskId) {
     try {
 
         const response = await fetch(
-            `https://todo-full-stack-application-production.up.railway.app/delete-task/${taskId}`,
+            `https://todo-full-stack-application-omega.vercel.app/delete-task/${taskId}`,
             {
                 method: "DELETE",
 
